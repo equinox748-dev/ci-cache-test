@@ -1,0 +1,36 @@
+name: CI Cache Test
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout code
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # Step 2: Cache dependencies
+      - name: prime-cache-40f0a16
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: cache-40f0a16
+          restore-keys: |
+            cache-40f0a16
+
+      # Step 3: Email step
+      - name: 22f3002868@ds.study.iitm.ac.in
+        run: |
+          if [ -d ~/.cache/pip ]; then
+            echo "Cache found!"
+          else
+            echo "Cache miss!"
+          fi
+
+      # Step 4: Optional dependency installation
+      - name: Install Python packages
+        run: pip install -r requirements.txt || echo "No requirements file"
